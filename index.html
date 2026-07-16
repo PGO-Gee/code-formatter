@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Format — JSON, XML, Groovy &amp; JavaScript</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Format</h1>
+      </div>
+      <p class="tagline">
+        JSON, XML, Groovy oder JavaScript einfügen — formatiert und farblich hervorgehoben daneben.
+        Ideal für SAP Cloud Integration Skripte.
+      </p>
+    </header>
+
+    <main class="workspace">
+      <section class="pane input-pane">
+        <div class="pane-bar">
+          <label class="pane-label" for="source">Eingabe</label>
+          <div class="controls">
+            <label class="select-wrap">
+              <span class="sr-only">Format</span>
+              <select id="formatMode" title="Format wählen">
+                <option value="auto">Auto</option>
+                <option value="json">JSON</option>
+                <option value="xml">XML</option>
+                <option value="groovy">Groovy</option>
+                <option value="javascript">JavaScript</option>
+              </select>
+            </label>
+            <button type="button" id="clearBtn" class="btn ghost">Leeren</button>
+          </div>
+        </div>
+        <textarea
+          id="source"
+          spellcheck="false"
+          placeholder='JSON, XML, Groovy oder JavaScript einfügen …&#10;&#10;z. B. CPI Groovy:&#10;import com.sap.gateway.ip.core.customdev.util.Message;&#10;def Message processData(Message message){def body=message.getBody(String);return message}'
+        ></textarea>
+      </section>
+
+      <section class="pane output-pane">
+        <div class="pane-bar">
+          <div class="pane-meta">
+            <span class="pane-label">Ausgabe</span>
+            <span id="detectedBadge" class="badge" hidden></span>
+          </div>
+          <div class="controls">
+            <button type="button" id="copyBtn" class="btn" disabled>Kopieren</button>
+          </div>
+        </div>
+        <div id="status" class="status" role="status" hidden></div>
+        <pre id="output" class="output" aria-live="polite"><code id="highlighted" class="hl"></code></pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

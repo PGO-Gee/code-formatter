@@ -1,0 +1,343 @@
+:root {
+  --ink: #0f1c1a;
+  --ink-soft: #2a3f3a;
+  --paper: #f3f7f5;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-solid: #ffffff;
+  --line: rgba(15, 28, 26, 0.12);
+  --accent: #0d8f6f;
+  --accent-deep: #06624c;
+  --warn: #9a3412;
+  --warn-bg: #fff1e8;
+  --ok: #0d8f6f;
+  --shadow: 0 18px 50px rgba(15, 28, 26, 0.1);
+  --radius: 18px;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display: "Syne", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--display);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(13, 143, 111, 0.22), transparent 60%),
+    radial-gradient(700px 480px at 95% 10%, rgba(30, 90, 120, 0.16), transparent 55%),
+    linear-gradient(160deg, #e8f2ee 0%, #f3f7f5 42%, #eef3f8 100%);
+}
+
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.top {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 1.25rem;
+  animation: rise 0.55s ease both;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: 6px 6px 0 rgba(13, 143, 111, 0.35);
+  animation: pulse-mark 2.8s ease-in-out infinite;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.tagline {
+  margin: 0.7rem 0 0;
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 1280px;
+  margin: 0 auto 2rem;
+  padding: 0 1.5rem 1.5rem;
+  min-height: min(70vh, 760px);
+  animation: rise 0.7s ease 0.08s both;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.pane-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.pane-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pane-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(13, 143, 111, 0.12);
+  color: var(--accent-deep);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.select-wrap select,
+.btn {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  color: var(--ink);
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.select-wrap select:hover,
+.btn:hover:not(:disabled) {
+  border-color: rgba(13, 143, 111, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+#source,
+.output {
+  flex: 1;
+  margin: 0;
+  padding: 1.1rem 1.15rem;
+  border: 0;
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+
+#source {
+  width: 100%;
+  min-height: 0;
+}
+
+#source::placeholder {
+  color: rgba(42, 63, 58, 0.45);
+}
+
+.output {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.status {
+  margin: 0.75rem 1rem 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.status.ok {
+  background: rgba(13, 143, 111, 0.12);
+  color: var(--accent-deep);
+}
+
+/* Syntax highlighting */
+.hl .tok-key {
+  color: #0b6e56;
+  font-weight: 500;
+}
+
+.hl .tok-string {
+  color: #1d4f91;
+}
+
+.hl .tok-number {
+  color: #a15c00;
+}
+
+.hl .tok-bool,
+.hl .tok-null {
+  color: #8a2f5c;
+  font-weight: 500;
+}
+
+.hl .tok-punct {
+  color: #5d6f69;
+}
+
+.hl .tok-tag {
+  color: #0b6e56;
+  font-weight: 500;
+}
+
+.hl .tok-attr {
+  color: #1d4f91;
+}
+
+.hl .tok-value {
+  color: #a15c00;
+}
+
+.hl .tok-comment {
+  color: #6b7c76;
+  font-style: italic;
+}
+
+.hl .tok-keyword {
+  color: #8a2f5c;
+  font-weight: 500;
+}
+
+.hl .tok-ident {
+  color: var(--ink);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-mark {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+
+  .pane {
+    min-height: 320px;
+  }
+
+  #source,
+  .output {
+    min-height: 280px;
+  }
+}
